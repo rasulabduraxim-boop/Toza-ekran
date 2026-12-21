@@ -9,7 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: unzip -o TozaEkran.zip && cp nsfw.tflite TozaEkran/app/src/main/assets/
+      - run: unzip -o "TozaEkran (1).zip" && cp nsfw.tflite TozaEkran/app/src/main/assets/
       - run: cd TozaEkran && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
