@@ -19,5 +19,12 @@ jobs:
       - run: echo "${{ secrets.KEY_B64 }}" | base64 -d > k.p12
       - run: pip download nudenet==3.4.2 --no-deps -d w
       - run: unzip -j w/*.whl nudenet/320n.onnx -d TozaEkran/app/src/main/assets/
+      - run: |
+          cd TozaEkran
+          if [ -f export_marqo.py ]; then
+            pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+            pip install timm==1.0.12 onnx==1.17.0
+            python3 export_marqo.py
+          fi
       - run: cd TozaEkran && gradle assembleDebug
-      - run: gh release create v$RUN TozaEkran/app/build/outputs/apk/debug/app-debug.apk
+      - run: gh release create v$RUN TozaEkran/app/build/outputs/apk/debug/app-debug.apk --notes "v1.1 - filtr va bildirishnomalar yaxshilandi"
