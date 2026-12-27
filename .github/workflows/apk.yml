@@ -26,6 +26,7 @@ jobs:
           if [ -f export_marqo.py ]; then
             pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
             pip install timm==1.0.12 onnx==1.17.0
+            pip install huggingface_hub safetensors pyyaml
             python3 export_marqo.py
           fi
       - run: cd TozaEkran && gradle assembleDebug
