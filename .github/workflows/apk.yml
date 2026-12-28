@@ -11,13 +11,18 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.7' }
-      - run: unzip -o "TozaEkran (1).zip"
+        with: { gradle-version: '8.11.1' }
+      # oxirgi yuklangan zip olinadi, nomi qanday bo'lishidan qat'i nazar
+      - run: |
+          Z=$(git -c core.quotepath=false log --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep -m1 .)
+          echo "Zip: $Z"
+          unzip -o "$Z"
       - run: echo "${{ secrets.KEY_B64 }}" | base64 -d > k.p12
       - run: pip download nudenet==3.4.2 --no-deps -d w
       - run: unzip -j w/*.whl nudenet/320n.onnx -d TozaEkran/app/src/main/assets/
@@ -29,5 +34,5 @@ jobs:
             pip install huggingface_hub==0.26.5
             python3 export_marqo.py
           fi
-      - run: cd TozaEkran && gradle assembleDebug
-      - run: gh release create v$RUN TozaEkran/app/build/outputs/apk/debug/app-debug.apk --notes "v1.1 - filtr va bildirishnomalar yaxshilandi"
+      - run: cd TozaEkran && gradle assembleDebug bundleRelease
+      - run: gh release create v$RUN TozaEkran/app/build/outputs/apk/debug/app-debug.apk TozaEkran/app/build/outputs/bundle/release/app-release.aab --notes "v1.3 - Android 16 va Play Market moslashuvi"
